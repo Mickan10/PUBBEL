@@ -16,9 +16,24 @@
   align-items: center;
 }
 
+.logoWrap {
+  position: relative;
+  display: inline-flex;
+  font-size: 3.2rem;
+}
+
 .logoText {
   --logo-depth: #FFD60A;
-  font-size: 3.2rem;
+}
+
+.hat {
+  position: absolute;
+  top: -0.08em;
+  left: -0.14em;
+  width: 0.56em;
+  transform: rotate(-16deg);
+  pointer-events: none;
+  filter: drop-shadow(0.03em 0.03em 0 rgba(0,0,0,0.5));
 }
 
 .links {
@@ -78,7 +93,7 @@
 
 @media (max-width: 640px) {
   .navbar { padding: 0 1.25rem; }
-  .logoText { font-size: 2.8rem; }
+  .logoWrap { font-size: 2.8rem; }
   .hamburger { display: flex; }
   .hamburger span { width: 30px; }
 

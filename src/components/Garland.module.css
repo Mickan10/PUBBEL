@@ -1,0 +1,31 @@
+.garland {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  margin-top: 3px;
+  pointer-events: none;
+  display: block;
+}
+
+.bauble {
+  animation: glow 3s ease-in-out infinite;
+}
+
+.snow {
+  animation: twinkle 4s ease-in-out infinite;
+}
+
+@keyframes glow {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.75; }
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.75; }
+  50%      { opacity: 0.25; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bauble, .snow { animation: none; }
+}

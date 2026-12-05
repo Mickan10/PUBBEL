@@ -2,6 +2,9 @@ import { useEffect, useState } from 'react'
 import { NavLink } from 'react-router-dom'
 import styles from './Navbar.module.css'
 import Logo from './Logo'
+import Garland from './Garland'
+import SantaHat from './SantaHat'
+import { isChristmasSeason } from '../season'
 
 const links = [
   { to: '/',        label: 'Start'   },
@@ -38,7 +41,10 @@ export default function Navbar() {
   return (
     <nav className={`${styles.navbar} ${open ? styles.navOpen : ''}`}>
       <NavLink to="/" className={styles.logo} onClick={closeForNavigation}>
-        <Logo className={styles.logoText} />
+        <span className={styles.logoWrap}>
+          <Logo className={styles.logoText} />
+          {isChristmasSeason() && <SantaHat className={styles.hat} />}
+        </span>
       </NavLink>
 
       <ul id="main-menu" className={`${styles.links} ${open ? styles.open : ''} ${instant ? styles.instant : ''}`}>
@@ -66,6 +72,8 @@ export default function Navbar() {
       >
         <span /><span /><span />
       </button>
+
+      <Garland />
     </nav>
   )
 }
