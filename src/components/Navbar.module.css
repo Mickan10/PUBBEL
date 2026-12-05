@@ -36,6 +36,15 @@
   filter: drop-shadow(0.03em 0.03em 0 rgba(0,0,0,0.5));
 }
 
+.partyHat {
+  position: absolute;
+  top: -0.14em;
+  left: -0.04em;
+  width: 0.4em;
+  transform: rotate(-14deg);
+  pointer-events: none;
+}
+
 .links {
   display: flex;
   gap: 0.5rem;

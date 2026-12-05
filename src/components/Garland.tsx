@@ -1,9 +1,6 @@
-import { isChristmasSeason } from '../season'
 import styles from './Garland.module.css'
 
 export default function Garland() {
-  if (!isChristmasSeason()) return null
-
   return (
     <svg className={styles.garland} width="100%" height="34" aria-hidden="true">
       <defs>

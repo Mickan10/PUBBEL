@@ -10,7 +10,7 @@
   padding: 5px;
   overflow: hidden;
   grid-template-areas:
-    "christmas christmas christmas"
+    "season   season    season"
     "disney   rock      rock"
     "genz     genz      schlatta"
     "country  varlden   film"
@@ -22,26 +22,34 @@
     "retro    retro     retro";
 }
 
-.christmas { grid-area: christmas; aspect-ratio: 4 / 1; }
+.season    { grid-area: season; aspect-ratio: 4 / 1; }
 .disney    { grid-area: disney; }
-.rock      { grid-area: rock;      aspect-ratio: 2 / 1; }
-.country   { grid-area: country;   aspect-ratio: 1; }
-.varlden   { grid-area: varlden;   aspect-ratio: 1; }
-.film      { grid-area: film;      aspect-ratio: 1; }
-.sport     { grid-area: sport;     aspect-ratio: 2 / 1; }
+.rock      { grid-area: rock;      aspect-ratio: 8 / 3; }
+.country   { grid-area: country;   aspect-ratio: 4 / 3; }
+.varlden   { grid-area: varlden;   aspect-ratio: 4 / 3; }
+.film      { grid-area: film;      aspect-ratio: 4 / 3; }
+.sport     { grid-area: sport;     aspect-ratio: 8 / 3; }
 .historia  { grid-area: historia; }
-.musik     { grid-area: musik;     aspect-ratio: 1; }
-.mat       { grid-area: mat;       aspect-ratio: 1; }
-.vetenskap { grid-area: vetenskap; aspect-ratio: 1; }
+.musik     { grid-area: musik;     aspect-ratio: 4 / 3; }
+.mat       { grid-area: mat;       aspect-ratio: 4 / 3; }
+.vetenskap { grid-area: vetenskap; aspect-ratio: 4 / 3; }
 .natur     { grid-area: natur; }
-.teknik    { grid-area: teknik;    aspect-ratio: 2 / 1; }
-.genz      { grid-area: genz;      aspect-ratio: 1.5 / 1; }
+.teknik    { grid-area: teknik;    aspect-ratio: 8 / 3; }
+.genz      { grid-area: genz;      aspect-ratio: 8 / 3; }
 .schlatta  { grid-area: schlatta; }
-.damer     { grid-area: damer;     aspect-ratio: 2 / 1; }
-.citat     { grid-area: citat;     aspect-ratio: 1; }
-.livs      { grid-area: livs;      aspect-ratio: 1; }
-.dejt      { grid-area: dejt;      aspect-ratio: 2 / 1; }
+.damer     { grid-area: damer;     aspect-ratio: 8 / 3; }
+.citat     { grid-area: citat;     aspect-ratio: 4 / 3; }
+.livs      { grid-area: livs;      aspect-ratio: 4 / 3; }
+.dejt      { grid-area: dejt;      aspect-ratio: 8 / 3; }
 .retro     { grid-area: retro;     aspect-ratio: 5 / 1; }
+
+.brMobile { display: none; }
+
+.disney_title, .rock_title, .country_title, .varlden_title, .film_title, .sport_title,
+.hist_title, .musik_title, .mat_title, .sci_title, .natur_title, .tek_title, .genz_title,
+.schlatta_title, .damer_title, .citat_title, .livs_title, .dejt_title, .retro_title {
+  white-space: nowrap;
+}
 
 .cell {
   position: relative;
@@ -59,6 +67,73 @@
   transform: translateY(-5px) scale(1.015);
   box-shadow: 0 20px 40px rgba(0,0,0,0.55);
   z-index: 10;
+}
+
+.gridNoSeason {
+  grid-template-areas:
+    "disney   rock      rock"
+    "genz     genz      schlatta"
+    "country  varlden   film"
+    "sport    sport     historia"
+    "musik    mat       vetenskap"
+    "natur    teknik    teknik"
+    "damer    damer     citat"
+    "livs     dejt      dejt"
+    "retro    retro     retro";
+}
+
+.nyar {
+  background-color: #0b1026;
+  background-image:
+    radial-gradient(circle, rgba(255,214,10,0.55) 1.4px, transparent 2px),
+    radial-gradient(circle, rgba(255,255,255,0.3) 1px, transparent 1.5px);
+  background-size: 52px 52px, 31px 31px;
+  background-position: 0 0, 15px 19px;
+  justify-content: center;
+}
+
+.nyar_burst {
+  position: absolute;
+  aspect-ratio: 1;
+  height: auto;
+  opacity: 0;
+  pointer-events: none;
+  animation: nyarPop 3.2s ease-out infinite;
+}
+
+@keyframes nyarPop {
+  0%   { transform: scale(0.2); opacity: 0; }
+  15%  { opacity: 1; }
+  50%  { transform: scale(1); opacity: 0.9; }
+  80%  { transform: scale(1.08); opacity: 0; }
+  100% { transform: scale(1.08); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nyar_burst { animation: none; opacity: 0.8; }
+}
+
+.nyar_title {
+  font-family: 'Bebas Neue', 'Anton', sans-serif;
+  font-weight: 400;
+  font-size: clamp(3.6rem, 11vw, 8.5rem);
+  line-height: 1;
+  letter-spacing: 0.08em;
+  color: #FFD60A;
+  position: relative;
+  z-index: 2;
+}
+
+.nyar_sub {
+  font-family: 'Space Grotesk', 'Nunito', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: rgba(255,255,255,0.85);
+  margin-top: 0.4rem;
+  position: relative;
+  z-index: 2;
 }
 
 .christmas {
@@ -604,7 +679,7 @@
 
 .genz_title {
   font-family: 'Bebas Neue', 'Anton', sans-serif;
-  font-size: clamp(3.4rem, 9vw, 6.8rem);
+  font-size: clamp(2.6rem, 5.5vw, 4.8rem);
   line-height: 1;
   letter-spacing: 0.05em;
   color: #c084fc;
@@ -639,7 +714,7 @@
 
 .schlatta_title {
   font-family: 'Bebas Neue', 'Anton', sans-serif;
-  font-size: clamp(3.4rem, 9vw, 6.8rem);
+  font-size: clamp(3rem, 7.5vw, 6rem);
   line-height: 1;
   color: #9ad86a;
   position: relative;
@@ -853,7 +928,7 @@
   .grid {
     grid-template-columns: repeat(2, 1fr);
     grid-template-areas:
-      "christmas christmas"
+      "season    season"
       "disney    rock"
       "genz      schlatta"
       "country   varlden"
@@ -865,10 +940,25 @@
       "livs      dejt"
       "retro     retro";
   }
-  .rock, .sport, .teknik, .genz, .schlatta, .disney, .historia, .natur, .damer, .dejt { aspect-ratio: 1; }
+  .rock, .sport, .teknik, .genz, .schlatta, .disney, .historia, .natur, .damer, .dejt,
+  .country, .varlden, .film, .musik, .mat, .vetenskap, .citat, .livs { aspect-ratio: 1; }
+  .brMobile { display: inline; }
   .retro { aspect-ratio: 2 / 1; }
-  .christmas { aspect-ratio: 2 / 1; padding: 1.1rem; }
-  .christmas_title { font-size: 3.6rem; }
+  .season { aspect-ratio: 2 / 1; padding: 1.1rem; }
+  .christmas_title, .nyar_title { font-size: 3.6rem; }
+  .gridNoSeason {
+    grid-template-areas:
+      "disney    rock"
+      "genz      schlatta"
+      "country   varlden"
+      "film      sport"
+      "historia  musik"
+      "mat       vetenskap"
+      "natur     teknik"
+      "damer     citat"
+      "livs      dejt"
+      "retro     retro";
+  }
   .sport_circle { width: 80%; right: -10%; }
   .disney_title, .musik_title, .country_title, .film_title, .varlden_title { font-size: 3rem; }
   .rock_title { font-size: 2.6rem; }
@@ -882,8 +972,6 @@
   .livs_title { font-size: 1.9rem; line-height: 1.05; }
   .retro_title { font-size: 3rem; }
   .cell { padding: 0.8rem; }
-  .br { display: none; }
-  .disney_title, .country_title, .varlden_title, .film_title, .hist_title, .musik_title, .mat_title, .sci_title, .natur_title, .tek_title, .schlatta_title, .citat_title { white-space: nowrap; }
 }
 
 @media (max-width: 420px) {

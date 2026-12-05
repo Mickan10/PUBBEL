@@ -3,8 +3,10 @@ import { NavLink } from 'react-router-dom'
 import styles from './Navbar.module.css'
 import Logo from './Logo'
 import Garland from './Garland'
+import Fireworks from './Fireworks'
 import SantaHat from './SantaHat'
-import { isChristmasSeason } from '../season'
+import PartyHat from './PartyHat'
+import { getSeason } from '../season'
 
 const links = [
   { to: '/',        label: 'Start'   },
@@ -15,6 +17,7 @@ const links = [
 
 export default function Navbar() {
   const [open, setOpen] = useState(false)
+  const season = getSeason()
   const [instant, setInstant] = useState(false)
 
   function closeForNavigation() {
@@ -43,7 +46,8 @@ export default function Navbar() {
       <NavLink to="/" className={styles.logo} onClick={closeForNavigation}>
         <span className={styles.logoWrap}>
           <Logo className={styles.logoText} />
-          {isChristmasSeason() && <SantaHat className={styles.hat} />}
+          {season === 'christmas' && <SantaHat className={styles.hat} />}
+          {season === 'newyear' && <PartyHat className={styles.partyHat} />}
         </span>
       </NavLink>
 
@@ -73,7 +77,8 @@ export default function Navbar() {
         <span /><span /><span />
       </button>
 
-      <Garland />
+      {season === 'christmas' && <Garland />}
+      {season === 'newyear' && <Fireworks />}
     </nav>
   )
 }
