@@ -1,0 +1,108 @@
+.logo {
+  display: inline-flex;
+  font-family: 'Anton', sans-serif;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: transparent;
+  -webkit-text-stroke: max(1.5px, 0.025em) #111;
+  padding: 0.08em 0.1em 0.12em 0;
+}
+
+.rise,
+.bob,
+.fill {
+  display: inline-block;
+}
+
+.fill {
+  filter:
+    drop-shadow(0.025em 0.025em 0 var(--logo-depth, #111))
+    drop-shadow(0.025em 0.025em 0 var(--logo-depth, #111))
+    drop-shadow(0.02em 0.02em 0 var(--logo-depth, #111));
+}
+
+.beer {
+  background:
+    radial-gradient(circle, rgba(255,255,255,0.8) 0.012em, transparent 0.018em) 0 0.04em / 0.09em 0.11em,
+    radial-gradient(circle at 50% 30%, #fffdf3 0.05em, transparent 0.055em) 0 0 / 0.12em 100% repeat-x,
+    linear-gradient(180deg, #fffdf3 0 30%, #FFC21A 30%, #E08A00 100%);
+}
+
+.stripes {
+  background: repeating-linear-gradient(90deg, #E60026 0 0.09em, #fff 0.09em 0.18em);
+}
+
+.gingham {
+  background:
+    repeating-linear-gradient(90deg, rgba(230,0,38,0.55) 0 0.1em, transparent 0.1em 0.2em),
+    repeating-linear-gradient(0deg, rgba(230,0,38,0.55) 0 0.1em, transparent 0.1em 0.2em),
+    #fff;
+}
+
+.dots {
+  background:
+    radial-gradient(circle, #fff 0.035em, transparent 0.04em) 0 0 / 0.14em 0.14em,
+    radial-gradient(circle, #fff 0.035em, transparent 0.04em) 0.07em 0.07em / 0.14em 0.14em,
+    #00CCDD;
+}
+
+.chrome {
+  background: linear-gradient(180deg, #ffffff 0%, #dde2e6 38%, #7d8a96 50%, #c3ccd4 68%, #f4f6f8 100%);
+}
+
+.beer, .stripes, .gingham, .dots, .chrome {
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.neon {
+  color: #FFE3F1;
+  filter:
+    drop-shadow(0 0 0.04em #FF2D95)
+    drop-shadow(0 0 0.14em #FF2D95)
+    drop-shadow(0.025em 0.025em 0 var(--logo-depth, #111));
+}
+
+.animated .neon {
+  animation: flicker 2.4s linear infinite;
+}
+
+@keyframes flicker {
+  0%, 18%, 22%, 60%, 64%, 100% {
+    filter:
+      drop-shadow(0 0 0.04em #FF2D95)
+      drop-shadow(0 0 0.14em #FF2D95)
+      drop-shadow(0.025em 0.025em 0 var(--logo-depth, #111));
+  }
+  20%, 62% {
+    filter: drop-shadow(0.025em 0.025em 0 var(--logo-depth, #111));
+  }
+}
+
+.animated .rise {
+  opacity: 0;
+  transform: translateY(0.5em) scale(0.6);
+  animation: rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animated .bob {
+  animation: bob 1.4s ease-in-out infinite;
+}
+
+@keyframes rise {
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes bob {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  25%      { transform: translateY(-0.08em) rotate(-4deg); }
+  75%      { transform: translateY(0.04em) rotate(3deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animated .neon { animation: none; }
+  .animated .rise { opacity: 1; transform: none; animation: none; }
+  .animated .bob { animation: none; }
+}

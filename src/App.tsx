@@ -1,5 +1,6 @@
 import { Routes, Route } from 'react-router-dom'
 import Navbar from './components/Navbar'
+import Splash from './components/Splash'
 import Home from './pages/Home'
 import CategorySelect from './pages/CategorySelect'
 import GameLauncher from './pages/GameLauncher'
@@ -11,6 +12,7 @@ import Integritetspolicy from './pages/Integritetspolicy'
 function App() {
   return (
     <>
+      <Splash />
       <Navbar />
       <Routes>
         <Route path="/"                          element={<Home />} />

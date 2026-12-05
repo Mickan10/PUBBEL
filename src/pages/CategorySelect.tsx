@@ -1,6 +1,14 @@
 import { Link, useParams } from 'react-router-dom'
-import { packs, categoryMeta, difficultyMeta } from '../data/questions'
+import { Pack, packs, categoryMeta, difficultyMeta } from '../data/questions'
 import styles from './CategorySelect.module.css'
+
+function patternClass(pack: Pack) {
+  if (pack.type === 'jeopardy') return styles.patGrid
+  if (pack.type === 'sangfallan') return styles.patRings
+  if (pack.difficulty === 'svårt') return styles.patChecker
+  if (pack.difficulty === 'mellan') return styles.patStripes
+  return styles.patDots
+}
 
 export default function CategorySelect() {
   const { category = '' } = useParams<{ category: string }>()
@@ -21,7 +29,7 @@ export default function CategorySelect() {
   return (
     <main
       className={styles.wrapper}
-      style={{ '--accent': meta.color, '--accent-text': meta.textColor, background: meta.bg ?? meta.color } as React.CSSProperties}
+      style={{ '--accent': meta.color, '--accent-text': meta.textColor, '--tint': meta.textColor === '#111' ? '255,255,255' : '0,0,0', '--ink': meta.textColor === '#111' ? '17,17,17' : '255,255,255', background: meta.bg ?? meta.color } as React.CSSProperties}
     >
       <header
         className={styles.hero}
@@ -37,7 +45,7 @@ export default function CategorySelect() {
           <Link
             key={pack.id}
             to={`/quiz/${category}/${pack.id}`}
-            className={styles.packCard}
+            className={`${styles.packCard} ${patternClass(pack)}`}
             style={{ '--accent': meta.color } as React.CSSProperties}
           >
             <div className={styles.packTop}>

@@ -1,132 +1,89 @@
-.wrapper {
-  min-height: calc(100vh - 64px);
-  background: var(--black);
-  display: flex;
-  align-items: center;
-  padding: 4rem 2rem;
-}
-
-.inner {
+.layout {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr 1.6fr;
   gap: 4rem;
-  max-width: 960px;
-  margin: 0 auto;
-  width: 100%;
-}
-
-.info h1 {
-  font-size: clamp(3rem, 6vw, 5rem);
-  color: var(--white);
-  line-height: 0.95;
-  margin-bottom: 1.25rem;
-}
-
-.info h1 span { color: var(--pink); }
-
-.info p {
-  color: #888;
-  font-size: 1.05rem;
-  line-height: 1.6;
-  margin-bottom: 2rem;
+  align-items: start;
 }
 
 .contactList {
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: 2rem;
 }
 
 .contactList li {
   display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  font-size: 1rem;
-  font-weight: 800;
-  color: var(--white);
+  flex-direction: column;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #fff;
 }
 
-.contactList span { font-size: 1.3rem; }
-
-/* Form */
-.formWrap {
-  background: #111;
-  border: 2px solid #222;
-  padding: 2.5rem;
+.contactList li span {
+  margin-bottom: 0.4rem;
 }
 
 .form {
   display: flex;
   flex-direction: column;
-  gap: 1.1rem;
+  gap: 1.25rem;
 }
 
 .form label {
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
+  gap: 0.5rem;
   font-family: 'Anton', sans-serif;
-  font-size: 0.85rem;
-  letter-spacing: 0.1em;
+  font-size: 0.8rem;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: #888;
+  color: #8a8a8a;
 }
 
 .form input,
 .form textarea {
-  padding: 0.75rem 1rem;
-  border: 2px solid #333;
-  background: #0a0a0a;
-  color: var(--white);
+  padding: 0.85rem 1rem;
+  border: 1px solid #333;
+  background: #111;
+  color: #fff;
   font-family: 'Space Grotesk', 'Nunito', sans-serif;
   font-size: 1rem;
+  letter-spacing: normal;
+  text-transform: none;
   transition: border-color 0.15s;
   resize: vertical;
   outline: none;
 }
 
+.form input::placeholder,
+.form textarea::placeholder { color: #6b6b6b; }
+
 .form input:focus,
 .form textarea:focus {
-  border-color: var(--pink);
+  border-color: #fff;
 }
 
-.btnPrimary {
-  background: var(--pink);
-  color: var(--white);
-  border: none;
-  font-family: 'Anton', sans-serif;
-  font-size: 1.1rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  padding: 0.9rem 2rem;
-  cursor: pointer;
-  transition: background 0.15s;
-  margin-top: 0.5rem;
-}
-
-.btnPrimary:hover { background: #e0005f; }
+.form button { margin-top: 0.5rem; }
 
 .privacyNote {
-  font-family: 'Space Grotesk', 'Nunito', sans-serif;
-  font-size: 0.75rem;
-  line-height: 1.5;
-  color: #999;
-  text-align: center;
+  font-size: 0.8rem;
+  line-height: 1.55;
+  color: #9a9a9a;
 }
-.privacyNote a { color: var(--pink); text-decoration: underline; }
 
-.thankYou {
-  text-align: center;
-  padding: 2rem 0;
+.privacyNote a {
+  color: #fff;
+  text-decoration: underline;
 }
-.thankYou span { font-size: 3.5rem; display: block; margin-bottom: 1rem; }
+
 .thankYou h2 {
   font-size: 2.5rem;
-  color: var(--yellow);
+  color: #fff;
   margin-bottom: 0.5rem;
 }
-.thankYou p { color: #888; }
+
+.thankYou p { color: #cfcfcf; }
 
 @media (max-width: 768px) {
-  .inner { grid-template-columns: 1fr; gap: 2rem; }
+  .layout { grid-template-columns: 1fr; gap: 2.5rem; }
 }

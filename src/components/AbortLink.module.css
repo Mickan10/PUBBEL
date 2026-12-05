@@ -1,0 +1,18 @@
+.row {
+  width: 100%;
+  margin-bottom: 0.75rem;
+}
+
+.link {
+  display: inline-block;
+  font-family: 'Anton', sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--accent-text) 60%, transparent);
+  transition: color 0.15s;
+}
+
+.link:hover {
+  color: var(--accent-text);
+}

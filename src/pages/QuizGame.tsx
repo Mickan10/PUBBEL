@@ -1,7 +1,8 @@
-import { useState, useCallback } from 'react'
+import { useState, useCallback, useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
-import { QuizPack, categoryMeta } from '../data/questions'
-import { blurActiveElement } from '../utils'
+import { QuizPack, Question, categoryMeta } from '../data/questions'
+import { blurActiveElement, shuffle, themeStyle } from '../utils'
+import AbortLink from '../components/AbortLink'
 import styles from './Quiz.module.css'
 
 type Phase = 'intro' | 'question' | 'answer' | 'finished'
@@ -15,14 +16,28 @@ function scoreLabel(pct: number): string {
   return 'Nästa gång!'
 }
 
+function shuffleOptions(questions: Question[]): Question[] {
+  return questions.map(q => {
+    const order = shuffle([0, 1, 2, 3])
+    return {
+      ...q,
+      options: order.map(i => q.options[i]) as Question['options'],
+      answer: order.indexOf(q.answer),
+    }
+  })
+}
+
 export default function QuizGame({ pack, category }: { pack: QuizPack; category: string }) {
   const meta = categoryMeta[category]
-  const qs = pack.questions
 
   const [phase,    setPhase]    = useState<Phase>('intro')
   const [current,  setCurrent]  = useState(0)
   const [selected, setSelected] = useState<number | null>(null)
   const [score,    setScore]    = useState(0)
+  const [qs,       setQs]       = useState(() => shuffleOptions(pack.questions))
+  const timer = useRef<number>()
+
+  useEffect(() => () => window.clearTimeout(timer.current), [])
 
   const pickAnswer = useCallback((i: number) => {
     if (phase !== 'question') return
@@ -30,7 +45,7 @@ export default function QuizGame({ pack, category }: { pack: QuizPack; category:
     setSelected(i)
     if (i === qs[current].answer) setScore(s => s + 1)
     setPhase('answer')
-    setTimeout(() => {
+    timer.current = window.setTimeout(() => {
       blurActiveElement()
       if (current + 1 < qs.length) {
         setCurrent(c => c + 1)
@@ -43,6 +58,8 @@ export default function QuizGame({ pack, category }: { pack: QuizPack; category:
   }, [phase, current, qs])
 
   function restart() {
+    window.clearTimeout(timer.current)
+    setQs(shuffleOptions(pack.questions))
     setCurrent(0); setSelected(null); setScore(0); setPhase('intro')
   }
 
@@ -53,7 +70,7 @@ export default function QuizGame({ pack, category }: { pack: QuizPack; category:
   return (
     <main
       className={styles.wrapper}
-      style={{ '--accent': meta.color, '--accent-text': meta.textColor, '--surface': meta.bg ?? meta.color, background: meta.bg ?? meta.color } as React.CSSProperties}
+      style={themeStyle(meta)}
     >
       {phase !== 'intro' && (
         <div className={styles.progressTrack}>
@@ -78,6 +95,10 @@ export default function QuizGame({ pack, category }: { pack: QuizPack; category:
       )}
 
       {/* QUESTION / ANSWER */}
+      {(phase === 'question' || phase === 'answer') && (
+        <AbortLink to={`/quiz/${category}`} className={styles.abortRow} />
+      )}
+
       {(phase === 'question' || phase === 'answer') && (
         <div className={styles.card}>
           <div className={styles.questionMeta}>

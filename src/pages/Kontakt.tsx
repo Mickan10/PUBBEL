@@ -1,5 +1,6 @@
 import { useState, FormEvent } from 'react'
 import { Link } from 'react-router-dom'
+import page from '../styles/page.module.css'
 import styles from './Kontakt.module.css'
 
 export default function Kontakt() {
@@ -11,18 +12,21 @@ export default function Kontakt() {
   }
 
   return (
-    <main className={styles.wrapper}>
-      <div className={styles.inner}>
-        <div className={styles.info}>
-          <h1>KON<span>TAKT</span></h1>
-          <p>Har du frågor, idéer eller vill samarbeta? Vi hör gärna från dig!</p>
-          <ul className={styles.contactList}>
-            <li>hej@pubbel.se</li>
-            <li>Skövde, Sverige</li>
-          </ul>
-        </div>
+    <main className={page.wrapper}>
+      <div className={page.inner}>
+        <header className={page.header}>
+          <h1 className={page.title}>KONTAKT</h1>
+          <p className={page.lead}>Har du frågor, idéer eller vill samarbeta? Vi hör gärna från dig!</p>
+        </header>
 
-        <div className={styles.formWrap}>
+        <div className={styles.layout}>
+          <ul className={styles.contactList}>
+            <li>
+              <span className={page.sectionTitle}>E-post</span>
+              hej@pubbel.se
+            </li>
+          </ul>
+
           {sent ? (
             <div className={styles.thankYou}>
               <h2>TACK!</h2>
@@ -42,8 +46,8 @@ export default function Kontakt() {
                 Meddelande
                 <textarea rows={5} placeholder="Skriv ditt meddelande..." required />
               </label>
-              <button type="submit" className={styles.btnPrimary}>
-                Skicka Meddelande
+              <button type="submit" className={page.btn}>
+                Skicka meddelande
               </button>
               <p className={styles.privacyNote}>
                 Genom att skicka godkänner du att vi sparar dina uppgifter för

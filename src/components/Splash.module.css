@@ -1,0 +1,25 @@
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.5s ease, transform 0.9s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.leaving {
+  transform: translateY(-100%);
+}
+
+.word {
+  font-size: clamp(4.5rem, 20vw, 14rem);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .splash { transition: opacity 0.4s ease; }
+  .leaving { transform: none; opacity: 0; }
+}

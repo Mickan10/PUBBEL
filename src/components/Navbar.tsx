@@ -1,7 +1,7 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { NavLink } from 'react-router-dom'
 import styles from './Navbar.module.css'
-import pubbelLogo from '../assets/PUBBEL.png'
+import Logo from './Logo'
 
 const links = [
   { to: '/',        label: 'Start'   },
@@ -12,22 +12,44 @@ const links = [
 
 export default function Navbar() {
   const [open, setOpen] = useState(false)
+  const [instant, setInstant] = useState(false)
+
+  function closeForNavigation() {
+    setInstant(true)
+    setOpen(false)
+  }
+
+  function toggle() {
+    setInstant(false)
+    setOpen(o => !o)
+  }
+
+  useEffect(() => {
+    if (!open) return
+    document.body.style.overflow = 'hidden'
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false) }
+    window.addEventListener('keydown', onKey)
+    return () => {
+      document.body.style.overflow = ''
+      window.removeEventListener('keydown', onKey)
+    }
+  }, [open])
 
   return (
-    <nav className={styles.navbar}>
-      <NavLink to="/" className={styles.logo}>
-        <img src={pubbelLogo} alt="Pubbel" className={styles.logoImg} />
+    <nav className={`${styles.navbar} ${open ? styles.navOpen : ''}`}>
+      <NavLink to="/" className={styles.logo} onClick={closeForNavigation}>
+        <Logo className={styles.logoText} />
       </NavLink>
 
-      <ul className={`${styles.links} ${open ? styles.open : ''}`}>
-        {links.map(({ to, label }) => (
-          <li key={to}>
+      <ul id="main-menu" className={`${styles.links} ${open ? styles.open : ''} ${instant ? styles.instant : ''}`}>
+        {links.map(({ to, label }, i) => (
+          <li key={to} style={{ '--i': i } as React.CSSProperties}>
             <NavLink
               to={to}
               className={({ isActive }) =>
                 isActive ? `${styles.link} ${styles.active}` : styles.link
               }
-              onClick={() => setOpen(false)}
+              onClick={closeForNavigation}
             >
               {label}
             </NavLink>
@@ -37,8 +59,10 @@ export default function Navbar() {
 
       <button
         className={`${styles.hamburger} ${open ? styles.openBtn : ''}`}
-        onClick={() => setOpen(o => !o)}
-        aria-label="Meny"
+        onClick={toggle}
+        aria-label={open ? 'Stäng meny' : 'Öppna meny'}
+        aria-expanded={open}
+        aria-controls="main-menu"
       >
         <span /><span /><span />
       </button>

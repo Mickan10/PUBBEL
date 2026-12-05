@@ -6,7 +6,7 @@
   align-items: center;
   justify-content: space-between;
   padding: 0 2rem;
-  height: 64px;
+  height: var(--nav-h);
   background: var(--black);
   border-bottom: 3px solid var(--yellow);
 }
@@ -16,11 +16,9 @@
   align-items: center;
 }
 
-.logoImg {
-  height: 40px;
-  width: auto;
-  display: block;
-  object-fit: contain;
+.logoText {
+  --logo-depth: #FFD60A;
+  font-size: 3.2rem;
 }
 
 .links {
@@ -79,29 +77,84 @@
 }
 
 @media (max-width: 640px) {
+  .navbar { padding: 0 1.25rem; }
+  .logoText { font-size: 2.8rem; }
   .hamburger { display: flex; }
+  .hamburger span { width: 30px; }
+
+  .logo, .hamburger { position: relative; z-index: 2; }
+  .hamburger span { transition: transform 0.3s, opacity 0.3s, background 0.3s; }
+
+  .navOpen .hamburger span { background: #111; }
+  .navOpen .logoText { --logo-depth: #111; }
 
   .links {
-    position: absolute;
-    top: 64px;
-    left: 0;
-    width: 100%;
+    position: fixed;
+    inset: 0;
+    z-index: 1;
     flex-direction: column;
-    gap: 0;
-    background: var(--black);
-    border-bottom: 3px solid var(--yellow);
-    max-height: 0;
-    overflow: hidden;
-    transition: max-height 0.3s ease;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 0.25rem;
+    padding: var(--nav-h) 1.5rem 2rem;
+    background: var(--yellow);
+    clip-path: circle(0% at calc(100% - 2.2rem) calc(var(--nav-h) / 2));
+    visibility: hidden;
+    transition: clip-path 0.55s cubic-bezier(0.76, 0, 0.24, 1), visibility 0s linear 0.55s;
   }
 
-  .links.open { max-height: 300px; }
+  .links.open {
+    clip-path: circle(150% at calc(100% - 2.2rem) calc(var(--nav-h) / 2));
+    visibility: visible;
+    transition: clip-path 0.6s cubic-bezier(0.76, 0, 0.24, 1), visibility 0s;
+  }
+
+  .links li {
+    opacity: 0;
+    transform: translateY(1.2rem);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+  }
+
+  .links.open li {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.4s ease calc(0.2s + var(--i) * 0.07s), transform 0.5s cubic-bezier(0.22, 1, 0.36, 1) calc(0.2s + var(--i) * 0.07s);
+  }
 
   .link {
-    display: block;
-    padding: 1rem 2rem;
-    border-radius: 0;
+    display: inline-block;
+    font-size: clamp(3rem, 15vw, 4.75rem);
+    line-height: 1.05;
+    letter-spacing: 0.02em;
+    color: #111;
+    padding: 0.1rem 0;
     border: none;
-    border-bottom: 1px solid #222;
+    border-radius: 0;
+    transition: transform 0.2s ease, color 0.2s ease;
   }
+
+  .link {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .instant,
+  .instant li {
+    transition: none !important;
+  }
+
+  .active {
+    color: transparent !important;
+    -webkit-text-stroke: 2px #111;
+  }
+}
+
+@media (max-width: 640px) and (hover: hover) {
+  .link:hover {
+    color: #111;
+    transform: translateX(0.4rem);
+  }
+}
+
+@media (max-width: 640px) and (prefers-reduced-motion: reduce) {
+  .links, .links.open, .links li, .links.open li { transition: none; }
 }

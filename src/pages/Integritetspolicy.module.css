@@ -1,5 +1,5 @@
 .wrapper {
-  min-height: calc(100vh - 64px);
+  min-height: calc(100vh - var(--nav-h));
   background: var(--black);
   padding: 4rem 2rem 5rem;
 }

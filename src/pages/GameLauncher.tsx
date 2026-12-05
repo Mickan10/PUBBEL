@@ -11,7 +11,7 @@ export default function GameLauncher() {
 
   if (!pack) {
     return (
-      <main style={{ minHeight: 'calc(100vh - 64px)', background: '#0a0a0a', display: 'flex', alignItems: 'center', justifyContent: 'center', flexDirection: 'column', gap: '1rem' }}>
+      <main style={{ minHeight: 'calc(100vh - var(--nav-h))', background: '#0a0a0a', display: 'flex', alignItems: 'center', justifyContent: 'center', flexDirection: 'column', gap: '1rem' }}>
         <p style={{ fontFamily: 'Anton, sans-serif', color: '#fff', fontSize: '2rem' }}>Quiz saknas</p>
         <Link to="/" style={{ fontFamily: 'Anton, sans-serif', color: '#FFD60A', fontSize: '0.9rem', letterSpacing: '0.1em' }}>← TILLBAKA</Link>
       </main>
