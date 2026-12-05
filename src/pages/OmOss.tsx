@@ -34,9 +34,8 @@ export default function OmOss() {
               Det gjorde de aldrig.
             </p>
             <p>
-              Till slut kändes det dumt att bara sitta och vänta. Om ingen ville betala Mickan
-              för att programmera fick det bli programmering ändå, fast på egen hand. Och då
-              kunde det lika gärna bli något som faktiskt behövdes. Så blev det Pubbel.
+              Men vad gör man när man kan programmera men inget företag tycks notera det?
+              Man bygger något eget, förstås. Och helst något man faktiskt <em>behöver</em>.
             </p>
           </div>
         </section>
