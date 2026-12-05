@@ -48,6 +48,11 @@ textarea:focus-visible {
 
 ul { list-style: none; }
 
+.page-loading {
+  min-height: calc(100vh - var(--nav-h));
+  background: var(--black);
+}
+
 h1, h2, h3, h4 {
   font-family: 'Anton', sans-serif;
   text-transform: uppercase;

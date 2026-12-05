@@ -1,19 +1,22 @@
 import { useParams, Link } from 'react-router-dom'
 import { packs } from '../data/questions'
+import page from '../styles/page.module.css'
 import QuizGame from './QuizGame'
 import JeopardyGame from './JeopardyGame'
 import SangfallanGame from './SangfallanGame'
 
 export default function GameLauncher() {
   const { category = '', packId = '' } = useParams<{ category: string; packId: string }>()
-  const categoryPacks = packs[category] ?? []
-  const pack = categoryPacks.find(p => p.id === packId)
+  const pack = (packs[category] ?? []).find(p => p.id === packId)
 
   if (!pack) {
     return (
-      <main style={{ minHeight: 'calc(100vh - var(--nav-h))', background: '#0a0a0a', display: 'flex', alignItems: 'center', justifyContent: 'center', flexDirection: 'column', gap: '1rem' }}>
-        <p style={{ fontFamily: 'Anton, sans-serif', color: '#fff', fontSize: '2rem' }}>Quiz saknas</p>
-        <Link to="/" style={{ fontFamily: 'Anton, sans-serif', color: '#FFD60A', fontSize: '0.9rem', letterSpacing: '0.1em' }}>← TILLBAKA</Link>
+      <main className={page.wrapper}>
+        <div className={page.inner}>
+          <h1 className={page.title}>QUIZ SAKNAS</h1>
+          <p className={page.lead}>Det här quizet finns inte, eller har flyttats.</p>
+          <Link to="/" className={page.btn} style={{ marginTop: '2rem' }}>← Till startsidan</Link>
+        </div>
       </main>
     )
   }

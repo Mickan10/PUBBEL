@@ -35,6 +35,13 @@ export default function OmOss() {
           </div>
         </section>
 
+        <aside className={styles.ps}>
+          <span className={styles.psLabel}>P.S.</span>
+          <p>
+            Mickan fick jobb. Någon återkom till slut. Pubbel blir kvar ändå —
+            för när man väl har byggt ett eget quiz är det svårt att sluta.
+          </p>
+        </aside>
       </div>
     </main>
   )

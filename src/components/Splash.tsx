@@ -6,6 +6,13 @@ import styles from './Splash.module.css'
 const SHOW_MS = 3000
 const EXIT_MS = 900
 const COLORS = ['#FFD60A', '#FF006E', '#00CCDD', '#FF6B35', '#00C49A']
+const PAGE_COLOR = '#0a0a0a'
+
+function setBrowserColor(color: string) {
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', color)
+  document.documentElement.style.backgroundColor = color
+  document.body.style.backgroundColor = color
+}
 
 export default function Splash() {
   const [visible, setVisible] = useState(() => !splashAlreadySeen())
@@ -23,6 +30,10 @@ export default function Splash() {
       document.body.style.overflow = ''
     }
   }, [visible])
+
+  useEffect(() => {
+    setBrowserColor(visible && !leaving ? COLORS[colorIdx] : PAGE_COLOR)
+  }, [visible, leaving, colorIdx])
 
   useEffect(() => {
     if (!leaving) return

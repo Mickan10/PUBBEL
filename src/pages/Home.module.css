@@ -1,15 +1,8 @@
-/* ══════════════════════════════════════════
-   PAGE
-══════════════════════════════════════════ */
 .page {
   background: #111;
   padding: 0;
 }
 
-/* ══════════════════════════════════════════
-   GRID  — 3 cols, square-ish cells
-   wide cells span 2 cols → 2:1 rectangle
-══════════════════════════════════════════ */
 .grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -29,9 +22,6 @@
     "retro    retro     retro";
 }
 
-/* disney/historia/natur delar rad med en dubbelbred 2:1-ruta (rock/sport/teknik) —
-   de har ingen egen aspect-ratio utan sträcks till samma höjd som radgrannen,
-   så raden aldrig kan bli för kort om den breda rutans ratio ändras */
 .christmas { grid-area: christmas; aspect-ratio: 4 / 1; }
 .disney    { grid-area: disney; }
 .rock      { grid-area: rock;      aspect-ratio: 2 / 1; }
@@ -53,9 +43,6 @@
 .dejt      { grid-area: dejt;      aspect-ratio: 2 / 1; }
 .retro     { grid-area: retro;     aspect-ratio: 5 / 1; }
 
-/* ══════════════════════════════════════════
-   BASE CELL
-══════════════════════════════════════════ */
 .cell {
   position: relative;
   display: flex;
@@ -72,52 +59,6 @@
   transform: translateY(-5px) scale(1.015);
   box-shadow: 0 20px 40px rgba(0,0,0,0.55);
   z-index: 10;
-}
-
-/* shared kicker tag */
-.tag {
-  position: absolute;
-  top: 0.7rem;
-  left: 0.7rem;
-  font-family: 'Space Grotesk', 'Nunito', sans-serif;
-  font-size: 0.55rem;
-  font-weight: 900;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  background: rgba(0,0,0,0.7);
-  color: #fff;
-  padding: 0.15rem 0.45rem;
-  z-index: 5;
-  backdrop-filter: blur(2px);
-}
-
-/* shared playful "sticker" badge + marker-highlight — reusable across tiles */
-.sticker {
-  position: absolute;
-  top: 0.9rem;
-  left: 0.9rem;
-  background: #fff;
-  color: #111;
-  font-family: 'Space Grotesk', 'Nunito', sans-serif;
-  font-size: 0.65rem;
-  font-weight: 900;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  padding: 0.3rem 0.7rem;
-  border-radius: 999px;
-  transform: rotate(-6deg);
-  z-index: 3;
-  box-shadow: 3px 3px 0 rgba(0,0,0,0.2);
-}
-
-.highlight {
-  background: var(--yellow);
-  color: #111;
-  padding: 0 0.15em;
-  display: inline-block;
-  transform: rotate(-2deg);
-  box-decoration-break: clone;
-  -webkit-box-decoration-break: clone;
 }
 
 .christmas {
@@ -182,9 +123,6 @@
   z-index: 2;
 }
 
-/* ══════════════════════════════════════════
-   1 — DISNEY   hot pink / white
-══════════════════════════════════════════ */
 .disney {
   background-color: #FF006E;
   background-size: cover;
@@ -224,9 +162,6 @@
   z-index: 2;
 }
 
-/* ══════════════════════════════════════════
-   2 — ROCK   black / yellow  (2:1 wide)
-══════════════════════════════════════════ */
 .rock {
   background-color: #111;
   background-image: conic-gradient(rgba(255,214,10,0.07) 25%, transparent 0 50%, rgba(255,214,10,0.07) 0 75%, transparent 0);
@@ -272,9 +207,6 @@
   background: #FFD60A;
 }
 
-/* ══════════════════════════════════════════
-   3 — COUNTRY   yellow / black
-══════════════════════════════════════════ */
 .country { background: #FFD60A; }
 
 .country_dots {
@@ -311,9 +243,6 @@
   position: relative;
 }
 
-/* ══════════════════════════════════════════
-   4 — VÄRLDEN   blue / white
-══════════════════════════════════════════ */
 .varlden { background: #0055FF; }
 
 .varlden_ring {
@@ -361,9 +290,6 @@
   position: relative;
 }
 
-/* ══════════════════════════════════════════
-   5 — FILM & TV   purple / yellow
-══════════════════════════════════════════ */
 .film { background: #6B21A8; }
 
 .film_stripe {
@@ -396,9 +322,6 @@
   position: relative;
 }
 
-/* ══════════════════════════════════════════
-   6 — SPORT   green / black  (2:1 wide)
-══════════════════════════════════════════ */
 .sport {
   background-color: #00C49A;
   background-image: repeating-linear-gradient(90deg, rgba(0,0,0,0.06) 0 48px, transparent 48px 96px);
@@ -442,9 +365,6 @@
   position: relative;
 }
 
-/* ══════════════════════════════════════════
-   7 — HISTORIA   orange / white
-══════════════════════════════════════════ */
 .historia { background: #FF6B35; }
 
 .hist_title {
@@ -471,9 +391,6 @@
   position: relative;
 }
 
-/* ══════════════════════════════════════════
-   8 — MUSIK   red / white
-══════════════════════════════════════════ */
 .musik { background: #E60026; }
 
 .musik_bars {
@@ -519,9 +436,6 @@
   position: relative;
 }
 
-/* ══════════════════════════════════════════
-   9 — MAT   warm orange
-══════════════════════════════════════════ */
 .mat { background: #FF9500; }
 
 .mat_dots {
@@ -556,9 +470,6 @@
   position: relative;
 }
 
-/* ══════════════════════════════════════════
-   10 — VETENSKAP   dark navy / cyan
-══════════════════════════════════════════ */
 .vetenskap { background: #060620; }
 
 .sci_grid {
@@ -607,9 +518,6 @@
   position: relative;
 }
 
-/* ══════════════════════════════════════════
-   11 — NATUR   dark green
-══════════════════════════════════════════ */
 .natur { background: #013a28; }
 
 .natur_blob {
@@ -647,9 +555,6 @@
   position: relative;
 }
 
-/* ══════════════════════════════════════════
-   12 — TEKNIK   dark violet  (2:1 wide)
-══════════════════════════════════════════ */
 .teknik { background: #12002e; }
 
 .tek_lines {
@@ -685,9 +590,6 @@
   position: relative;
 }
 
-/* ══════════════════════════════════════════
-   14 — GEN Z VS MIL   lila  (2:1)
-══════════════════════════════════════════ */
 .genz {
   background: #1a0533;
   align-items: flex-start;
@@ -724,9 +626,6 @@
   z-index: 2;
 }
 
-/* ══════════════════════════════════════════
-   13 — SCHLÄTTA   grön / vit  (1:1)
-══════════════════════════════════════════ */
 .schlatta { background: #2d4a1e; }
 
 .schlatta_bg {
@@ -761,9 +660,6 @@
   position: relative;
 }
 
-/* ══════════════════════════════════════════
-   15 — 80- & 90-TAL   neon synthwave  (3:1 wide)
-══════════════════════════════════════════ */
 .retro {
   background: #4a0035;
   align-items: center;
@@ -805,9 +701,6 @@
   z-index: 2;
 }
 
-/* ══════════════════════════════════════════
-   16 — DAMER VS GUBBAR   korall / mörkröd  (2:1 wide)
-══════════════════════════════════════════ */
 .damer { background: #2b0a12; align-items: flex-start; }
 
 .damer_split {
@@ -841,9 +734,6 @@
   z-index: 2;
 }
 
-/* ══════════════════════════════════════════
-   17 — VEM SA DET?   guld / mörk marinblå  (1:1)
-══════════════════════════════════════════ */
 .citat { background: #0f1b3d; }
 
 .citat_marks {
@@ -883,9 +773,6 @@
   z-index: 2;
 }
 
-/* ══════════════════════════════════════════
-   18 — DETTA BÖR DU VETA   himmelsblå  (1:1)
-══════════════════════════════════════════ */
 .livs { background: #0EA5E9; }
 
 .livs_dot {
@@ -922,9 +809,6 @@
   z-index: 2;
 }
 
-/* ══════════════════════════════════════════
-   19 — DEJT & DATING   candy pink  (2:1 wide)
-══════════════════════════════════════════ */
 .dejt {
   background-color: #FF477E;
   background-image: radial-gradient(circle, rgba(255,255,255,0.18) 2.5px, transparent 3px);
@@ -965,9 +849,6 @@
   z-index: 2;
 }
 
-/* ══════════════════════════════════════════
-   RESPONSIVE
-══════════════════════════════════════════ */
 @media (max-width: 700px) {
   .grid {
     grid-template-columns: repeat(2, 1fr);
@@ -1009,9 +890,6 @@
   .grid { gap: 3px; padding: 3px; }
 }
 
-/* ══════════════════════════════════════════
-   TV / MYCKET BREDA SKÄRMAR
-══════════════════════════════════════════ */
 @media (min-width: 1600px) {
   .disney_title, .musik_title { font-size: clamp(5.5rem, 7vw, 7.5rem); }
   .rock_title, .tek_title, .genz_title, .schlatta_title { font-size: clamp(6rem, 6.5vw, 8rem); }
